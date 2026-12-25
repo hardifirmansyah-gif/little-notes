@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6f4d5c">
+  <title>A Special Day for You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root{--plum:#684b5a;--mauve:#967382;--rose:#c99eaa;--cream:#fbf6ef;--paper:#fffaf5;--ink:#493943;--muted:#806f77;--line:#eadbdc;--gold:#b18a62}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+    button{font:inherit;cursor:pointer}
+    .intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:28px;background:radial-gradient(circle at 50% 35%,#f7e9e8 0,#e8d5d8 48%,#765966 100%);transition:opacity .9s,visibility .9s}
+    .intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+    .intro-card{max-width:560px;padding:44px 28px;border:1px solid #fff9;border-radius:28px;background:#fff8f0c9;box-shadow:0 24px 80px #3f263522;backdrop-filter:blur(10px)}
+    .eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.68rem;color:var(--mauve);font-weight:700}
+    h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}
+    .intro h1{font-size:clamp(2.4rem,8vw,4.4rem);line-height:1.08;margin:18px 0 12px;color:var(--plum)}
+    .intro p{color:#745f69;line-height:1.8}
+    .primary{border:0;border-radius:999px;padding:14px 25px;background:var(--plum);color:#fff8f0;letter-spacing:.06em;box-shadow:0 10px 24px #684b5a35;transition:transform .2s,background .2s}
+    .primary:hover{transform:translateY(-2px);background:#503746}
+    .site-header{position:sticky;top:0;z-index:10;background:#fbf6efe8;backdrop-filter:blur(14px);border-bottom:1px solid #eadbdc}
+    .nav-wrap{max-width:1120px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{font-family:"Playfair Display",serif;color:var(--plum);font-size:1.15rem;white-space:nowrap}
+    nav{display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    nav a,.music-toggle{color:var(--muted);text-decoration:none;border:0;background:transparent;padding:9px 11px;border-radius:999px;font-size:.82rem}
+    nav a:hover,nav a.active,.music-toggle:hover{background:#efe1e3;color:var(--plum)}
+    .music-toggle{border:1px solid var(--line);white-space:nowrap}
+    main{max-width:1120px;margin:auto;padding:0 22px}
+    .hero{min-height:640px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:36px;padding:68px 0 54px;position:relative}
+    .hero:before{content:"";position:absolute;inset:8% 2% 5% 0;border-radius:48% 52% 38% 62%/48% 38% 62% 52%;background:linear-gradient(135deg,#f0dfe0,#f8eee7 65%,#e8dadd);z-index:-1}
+    .hero-copy{padding:30px 0 30px 5%;position:relative;z-index:1}
+    .hero h1{font-size:clamp(3rem,7vw,5.8rem);line-height:1.02;color:var(--plum);margin:18px 0}
+    .hero h1 span{display:block;font-style:italic;font-size:.68em;color:#987583;margin-top:10px}
+    .hero-copy p{max-width:430px;line-height:1.9;color:var(--muted)}
+    .hero-art{min-height:430px;position:relative;display:grid;place-items:center}
+    .hero-frame{width:min(80%,370px);padding:13px 13px 42px;background:#fffaf4;border:1px solid #e9d9d6;box-shadow:0 24px 65px #5c3c4a22;transform:rotate(2deg);position:relative}
+    .hero-frame img{display:block;width:100%;height:auto;max-height:490px;object-fit:contain;background:#f2e8e3}
+    .frame-caption{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:"Playfair Display",serif;font-style:italic;color:#806a73}
+    .scarf{position:absolute;width:95%;height:70px;border:0;border-top:12px solid #c99eaa99;border-radius:50%;transform:rotate(-24deg);top:20%;left:-5%;filter:drop-shadow(0 8px 6px #8f657522);animation:scarf 6s ease-in-out infinite}
+    .scarf:after{content:"";position:absolute;top:17px;left:10%;width:88%;height:38px;border-top:5px solid #d8b5bb99;border-radius:50%}
+    @keyframes scarf{0%,100%{transform:rotate(-24deg) translateY(0)}50%{transform:rotate(-18deg) translateY(13px)}}
+    .petal{position:fixed;top:-30px;z-index:2;pointer-events:none;color:#c58f9f;opacity:.6;animation:fall linear infinite}
+    @keyframes fall{to{transform:translate3d(70px,110vh,0) rotate(560deg);opacity:.08}}
+    .section{padding:78px 0;scroll-margin-top:82px}
+    .section-head{text-align:center;margin:0 auto 34px;max-width:650px}
+    .section-head h2{font-size:clamp(2.2rem,5vw,3.4rem);color:var(--plum);margin:12px 0}
+    .section-head p{line-height:1.8;color:var(--muted)}
+    .letter-area{max-width:760px;margin:auto;display:grid;justify-items:center;gap:20px}
+    .envelope{width:min(100%,480px);height:230px;border:0;background:linear-gradient(145deg,#d8b9bf,#b58e9b);border-radius:12px;position:relative;box-shadow:0 18px 40px #684b5a22;overflow:hidden;transition:transform .4s}
+    .envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(35deg,transparent 49.5%,#f1dfe0 50%),linear-gradient(-35deg,transparent 49.5%,#e8d1d5 50%);clip-path:polygon(0 100%,50% 40%,100% 100%)}
+    .envelope:after{content:"";position:absolute;left:0;right:0;top:0;height:62%;background:#c9a3ac;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s}
+    .envelope.open:after{transform:rotateX(180deg)}
+    .seal{position:absolute;z-index:2;left:50%;top:57%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#f8e9e5;color:#8e6474;display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:1.3rem;box-shadow:0 4px 14px #684b5a22}
+    .letter{display:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(24px,5vw,48px);box-shadow:0 18px 50px #684b5a12;line-height:1.95;white-space:normal;width:100%}
+    .letter.show{display:block;animation:rise .8s ease both}
+    @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+    .letter h3{font-size:1.6rem;color:var(--plum);margin-top:0}
+    .letter p{margin:0 0 16px;color:#65545d}
+    .letter .signoff{font-family:"Playfair Display",serif;font-style:italic;color:var(--mauve)}
+    .flower-stage{min-height:300px;border-radius:26px;background:linear-gradient(140deg,#efe0df,#f8eee6);display:grid;place-items:center;position:relative;overflow:hidden}
+    .flower{font-size:6.5rem;filter:drop-shadow(0 12px 12px #74515b22);transform:scale(.35);opacity:.3;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .7s}
+    .flower.bloom{transform:scale(1) rotate(8deg);opacity:1}
+    .flower-note{position:absolute;bottom:24px;text-align:center;color:#816b74;font-family:"Playfair Display",serif;font-style:italic}
+    .cake-wrap{background:#f1e3e2;border-radius:26px;padding:40px 20px;display:grid;justify-items:center;gap:24px}
+    .cake{position:relative;width:210px;height:145px}
+    .cake-top{position:absolute;top:45px;left:10px;width:190px;height:46px;background:#f9dce0;border-radius:50%;border:5px solid #e9bdc6}
+    .cake-body{position:absolute;top:65px;left:10px;width:190px;height:76px;background:linear-gradient(90deg,#b77f86,#d6a3a3,#b77f86);border-radius:0 0 18px 18px}
+    .icing{position:absolute;top:76px;left:10px;width:190px;height:22px;background:#fff0e8;border-radius:0 0 50% 50%;z-index:1}
+    .candle{position:absolute;z-index:2;top:3px;left:100px;width:9px;height:49px;border-radius:4px;background:repeating-linear-gradient(135deg,#fff 0 5px,#d89ba5 5px 9px)}
+    .flame{position:absolute;top:-22px;left:-4px;width:17px;height:23px;background:radial-gradient(ellipse at 50% 70%,#fff5bb 0 18%,#ffc56e 45%,#e98756 70%,transparent 72%);border-radius:50% 50% 45% 45%;transform-origin:50% 90%;animation:flicker .7s ease-in-out infinite alternate}
+    .flame.off{display:none}
+    @keyframes flicker{from{transform:rotate(-7deg) scale(.92)}to{transform:rotate(8deg) scale(1.08)}}
+    .gift-box{margin:8px auto 24px;width:190px;height:150px;position:relative;cursor:pointer;transition:transform .3s}
+    .gift-box:hover{transform:translateY(-5px)}
+    .gift-base{position:absolute;bottom:0;left:10px;width:170px;height:112px;background:#bd8d9b;border-radius:8px;box-shadow:0 15px 25px #684b5a25}
+    .gift-base:before{content:"";position:absolute;left:72px;top:0;width:26px;height:100%;background:#f6e8dc}
+    .gift-lid{position:absolute;top:26px;left:0;width:190px;height:38px;background:#d6abb3;border-radius:7px;z-index:2;transform-origin:10% 100%;transition:transform .7s}
+    .gift-bow{position:absolute;z-index:3;top:0;left:72px;width:48px;height:32px}
+    .gift-bow:before,.gift-bow:after{content:"";position:absolute;width:28px;height:24px;border:7px solid #f6e8dc;border-radius:80% 80% 20% 80%}
+    .gift-bow:before{left:-4px;transform:rotate(25deg)}.gift-bow:after{right:-4px;transform:scaleX(-1) rotate(25deg)}
+    .gift-box.open .gift-lid{transform:translate(32px,-58px) rotate(18deg)}
+    .gift-message{display:none;max-width:620px;margin:auto;background:#fffaf5;border:1px solid var(--line);border-radius:18px;padding:30px;text-align:center;box-shadow:0 15px 40px #684b5a12;animation:rise .7s ease both}
+    .gift-message.show{display:block}
+    .gift-message h3{color:var(--plum);font-size:1.8rem}
+    .gift-message p{line-height:1.9;color:#705e67}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+    .photo-card{background:#fffaf5;border:1px solid var(--line);padding:10px 10px 16px;box-shadow:0 12px 32px #684b5a10;transform:rotate(-1deg)}
+    .photo-card:nth-child(2){transform:rotate(1.3deg);margin-top:28px}
+    .photo-card:nth-child(3){transform:rotate(-.5deg)}
+    .photo-card img{display:block;width:100%;height:auto;object-fit:contain;background:#f1e8e3}
+    .photo-card p{text-align:center;font-family:"Playfair Display",serif;font-style:italic;color:#806a73;margin:12px 0 0}
+    footer{text-align:center;padding:38px 20px 50px;color:#927e86;font-size:.8rem;border-top:1px solid var(--line)}
+    footer span{font-family:"Playfair Display",serif;font-style:italic}
+    .controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .soft-btn{border:1px solid #d9c2c8;background:#fff9f5;color:var(--plum);border-radius:999px;padding:11px 18px}
+    .soft-btn:hover{background:#f0e1e3}
+    @media(max-width:760px){
+      .nav-wrap{align-items:flex-start;flex-direction:column}.brand{padding-left:5px}nav{justify-content:flex-start;width:100%;gap:2px}nav a,.music-toggle{padding:8px 9px;font-size:.76rem}
+      .hero{grid-template-columns:1fr;gap:12px;min-height:auto;padding:48px 0 24px}.hero-copy{padding:20px 5% 0}.hero-art{min-height:390px}.hero-frame{width:min(76%,310px)}
+      .section{padding:58px 0}.gallery{grid-template-columns:1fr;max-width:420px;margin:auto;gap:24px}.photo-card:nth-child(2){margin-top:0}.photo-card{transform:none!important}
+      .envelope{height:190px}.letter{line-height:1.8}
+    }
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="intro" id="intro">
+    <div class="intro-card">
+      <div class="eyebrow">A little surprise awaits</div>
+      <h1>A Special Day<br><em>for You</em></h1>
+      <p>Ada sesuatu kecil yang ingin disampaikan hari ini.<br>Luangkan sedikit waktu, ya. 🤍</p>
+      <button class="primary" id="openSurprise">Open Your Surprise&nbsp; ✧</button>
+      <p style="font-size:.72rem;margin-top:18px">Putar musik untuk menemani kejutan ini</p>
+    </div>
+  </div>
+
+  <audio id="bgMusic" src="assets/monokrom.mp3" preload="auto" loop></audio>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <div class="brand">A Special Day for You ♡</div>
+      <nav aria-label="Navigasi utama">
+        <a href="#home" class="active">Home</a><a href="#letter">Letter</a><a href="#flowers">Flowers</a><a href="#cake">Cake</a><a href="#gift">Gift</a><a href="#gallery">Gallery</a>
+        <button class="music-toggle" id="musicToggle" aria-label="Putar atau jeda musik">♫ Music: <span id="musicState">On</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">7 January · A day to celebrate you</div>
+        <h1>Happy Birthday<span>Felita Candra Rini</span></h1>
+        <p>May your days be filled with gentle moments, kind people, and beautiful things worth remembering.</p>
+        <a class="primary" href="#letter" style="display:inline-block;text-decoration:none;margin-top:12px">Discover the surprise&nbsp; ↓</a>
+      </div>
+      <div class="hero-art">
+        <div class="scarf"></div>
+        <div class="hero-frame">
+          <img src="assets/litaa-menari.webp" alt="Foto Litaa mengenakan busana tari tradisional">
+          <div class="frame-caption">A graceful moment, just like you</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="letter">
+      <div class="section-head"><div class="eyebrow">A few words for you</div><h2>A Letter, From the Heart</h2><p>Tekan amplopnya untuk membuka surat kecil ini.</p></div>
+      <div class="letter-area">
+        <button class="envelope" id="envelope" aria-label="Buka amplop surat"><span class="seal">♡</span></button>
+        <article class="letter" id="letterPaper">
+          <h3>To: Felita Candra Rini</h3>
+          <p>Happy Birthday! 🤍</p>
+          <p>Ada banyak hal indah di dunia ini, dan salah satunya adalah kesempatan untuk mengenal seseorang sepertimu.</p>
+          <p>Hari ini, 7 Januari, menjadi pengingat bahwa seseorang yang istimewa pernah hadir ke dunia. Seseorang yang punya cerita, mimpi, perjalanan, dan begitu banyak hal indah yang masih menunggu di depan sana.</p>
+          <p>Selamat bertambah usia, Litaa.</p>
+          <p>Aku berharap di usia barumu ini, kamu selalu punya alasan untuk tersenyum. Semoga setiap langkahmu dimudahkan, mimpi-mimpimu perlahan menjadi nyata, dan segala hal baik menemukan jalannya untuk datang kepadamu.</p>
+          <p>Jangan pernah merasa harus menjadi sempurna. Tetaplah menjadi dirimu sendiri. Teruslah tumbuh, teruslah bermimpi, dan jangan kehilangan hal-hal kecil yang membuatmu bahagia.</p>
+          <p>Seperti tarian yang memiliki keindahan dalam setiap gerakannya, semoga perjalanan hidupmu juga selalu punya cerita indah di setiap langkahnya.</p>
+          <p><strong>And one more thing...</strong></p>
+          <p><em>If someday you feel that the world is a little too heavy, I hope you remember that you deserve happiness, kindness, and all the beautiful things life has to offer.</em></p>
+          <p>Terima kasih sudah menjadi bagian dari cerita di dunia ini.</p>
+          <p><em>Keep shining. You deserve beautiful things. 🤍</em></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="flowers">
+      <div class="section-head"><div class="eyebrow">A little bloom for you</div><h2>Let the Flowers Bloom</h2><p>Semoga hal-hal baik tumbuh dan mekar di setiap perjalananmu.</p></div>
+      <div class="flower-stage">
+        <div class="flower" id="flower">🌸</div>
+        <div class="flower-note">Some beautiful things take time to bloom.</div>
+      </div>
+      <div class="controls" style="margin-top:20px"><button class="soft-btn" id="bloomBtn">Make it bloom ✿</button></div>
+    </section>
+
+    <section class="section" id="cake">
+      <div class="section-head"><div class="eyebrow">Make a wish</div><h2>A Cake Just for You</h2><p>Pejamkan mata sebentar, buat satu harapan, lalu tiup lilinnya.</p></div>
+      <div class="cake-wrap">
+        <div class="cake" aria-label="Kue ulang tahun dengan satu lilin"><div class="cake-top"></div><div class="cake-body"></div><div class="icing"></div><div class="candle"><div class="flame" id="flame"></div></div></div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--plum);font-style:italic">A Special Day for You</div>
+        <div class="controls"><button class="soft-btn" id="blowBtn">Blow the candle ✨</button><button class="soft-btn" id="relightBtn">Light it again</button></div>
+        <p id="wishText" style="margin:0;color:#806a73;text-align:center">Make a wish. May it find its way to you.</p>
+      </div>
+    </section>
+
+    <section class="section" id="gift">
+      <div class="section-head"><div class="eyebrow">One little secret</div><h2>A Gift for You</h2><p>Ada satu pesan kecil yang tersembunyi di dalam kotak ini.</p></div>
+      <div class="gift-box" id="giftBox" role="button" tabindex="0" aria-label="Buka kotak hadiah">
+        <div class="gift-base"></div><div class="gift-lid"></div><div class="gift-bow"></div>
+      </div>
+      <div class="controls"><button class="soft-btn" id="giftBtn">Open your gift ♡</button></div>
+      <div class="gift-message" id="giftMessage">
+        <div class="eyebrow">For You, Litaa</div>
+        <h3>A Little Secret...</h3>
+        <p>Di antara banyak hal sederhana yang bisa diberikan, semoga kejutan kecil ini menjadi salah satu kenangan manis yang bisa kamu simpan.</p>
+        <p style="font-family:'Playfair Display',serif;font-style:italic;color:var(--mauve)">Some moments are meant to be remembered.</p>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-head"><div class="eyebrow">Little pieces of time</div><h2>Moments to Remember</h2><p>Tiga potongan cerita, dari waktu ke waktu. Semoga semuanya selalu punya tempat yang hangat dalam ingatan.</p></div>
+      <div class="gallery">
+        <div class="photo-card"><img src="assets/litaa-sekarang.webp" alt="Foto Litaa sekarang"><p>A lovely smile</p></div>
+        <div class="photo-card"><img src="assets/litaa-masa-kecil.webp" alt="Foto Litaa saat kecil"><p>A little memory</p></div>
+        <div class="photo-card"><img src="assets/litaa-menari.webp" alt="Foto Litaa saat menari tradisional"><p>A graceful moment</p></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>May life be kind to you, always.</span><br><br>Made as a little birthday surprise ♡</footer>
+
+  <script>
+    const audio = document.getElementById('bgMusic');
+    const intro = document.getElementById('intro');
+    const musicState = document.getElementById('musicState');
+    const musicToggle = document.getElementById('musicToggle');
+    let musicStarted = false;
+
+    document.getElementById('openSurprise').addEventListener('click', async () => {
+      intro.classList.add('hide');
+      if (!musicStarted) {
+        try { await audio.play(); musicStarted = true; musicState.textContent = 'On'; }
+        catch (e) { musicState.textContent = 'Tap'; }
+      }
+      document.body.classList.add('entered');
+    });
+    musicToggle.addEventListener('click', async () => {
+      if (audio.paused) {
+        try { await audio.play(); musicState.textContent = 'On'; }
+        catch (e) { musicState.textContent = 'Tap'; }
+      } else { audio.pause(); musicState.textContent = 'Off'; }
+    });
+
+    document.getElementById('envelope').addEventListener('click', () => {
+      document.getElementById('envelope').classList.toggle('open');
+      document.getElementById('letterPaper').classList.toggle('show');
+    });
+    document.getElementById('bloomBtn').addEventListener('click', () => {
+      const f = document.getElementById('flower');
+      f.classList.remove('bloom'); void f.offsetWidth; f.classList.add('bloom');
+    });
+    document.getElementById('blowBtn').addEventListener('click', () => {
+      document.getElementById('flame').classList.add('off');
+      document.getElementById('wishText').textContent = 'May your wish find its way to you. 🤍';
+    });
+    document.getElementById('relightBtn').addEventListener('click', () => {
+      document.getElementById('flame').classList.remove('off');
+      document.getElementById('wishText').textContent = 'Make a wish. May it find its way to you.';
+    });
+    function openGift(){
+      document.getElementById('giftBox').classList.add('open');
+      document.getElementById('giftMessage').classList.add('show');
+      document.getElementById('giftBtn').textContent = 'Your little surprise is open ♡';
+    }
+    document.getElementById('giftBtn').addEventListener('click', openGift);
+    document.getElementById('giftBox').addEventListener('click', openGift);
+    document.getElementById('giftBox').addEventListener('keydown', e => {if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift();}});
+
+    document.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => {
+      document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active')); link.classList.add('active');
+    }));
+    for(let i=0;i<13;i++){
+      const p=document.createElement('div');p.className='petal';p.textContent=i%3===0?'✿':'❀';
+      p.style.left=(Math.random()*100)+'vw';p.style.fontSize=(12+Math.random()*14)+'px';
+      p.style.animationDuration=(12+Math.random()*17)+'s';p.style.animationDelay=(-Math.random()*25)+'s';
+      document.body.appendChild(p);
+    }
+  </script>
+</body>
+</html>
